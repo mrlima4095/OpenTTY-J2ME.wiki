@@ -1,0 +1,2 @@
+# OpenTTY Java Edition - Wiki
+
