@@ -1,5 +1,3 @@
-# How to install OpenTTY
-
 Steps to install OpenTTY into your Phone:
 
 1. Go to Github project [releases page](https://github.com/mrlima4095/OpenTTY-J2ME/releases)
