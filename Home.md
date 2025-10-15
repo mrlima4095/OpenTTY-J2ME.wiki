@@ -1,4 +1,5 @@
-🖥️ OpenTTY ‐ Mobile Terminal Emulator for J2ME
+# 🖥️ OpenTTY ‐ Mobile Terminal Emulator for J2ME  
+
 A powerful terminal emulator and shell environment for Java ME (J2ME) devices that brings Unix-like command-line functionality to mobile devices.
 
 ## 🚀 Overview
