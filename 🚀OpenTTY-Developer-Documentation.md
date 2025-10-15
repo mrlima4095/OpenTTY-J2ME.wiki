@@ -3,7 +3,7 @@ OpenTTY is a feature-rich MIDlet application that provides a Unix-like shell env
 
 ## 🏗️ MIDlet Loading Process
 
-### Initialization Sequence
+### 🔄 Initialization Sequence
 ```java
 public void startApp() {
     // 1. Set system attributes
@@ -34,16 +34,16 @@ public void startApp() {
 
 ## 🎮 Command Processing System
 
-### `processCommand` Method
+### ⚙️ `processCommand` Method
 
 The `processCommand` method is the core command interpreter that handles all user input and system commands.
 
-#### Method Signature
+#### 📝 Method Signature
 ```java
 public int processCommand(String command, boolean ignore, int id)
 ```
 
-#### Processing Flow
+#### 🔄 Processing Flow
 1. **Command Parsing**:
    - Extracts main command and arguments
    - Handles environment variable substitution via `env()`
@@ -60,14 +60,14 @@ public int processCommand(String command, boolean ignore, int id)
    - Bypasses for shell builtins (`sh`, `lua`) and hidden commands
    - Enables extensibility through external scripts
 
-#### Argument Handling
+#### 🔧 Argument Handling
 - **`getCommand(String input)`**: Extracts the first word as command
 - **`getArgument(String input)`**: Returns everything after the command
 - **`splitArgs(String content)`**: Splits arguments respecting quotes
 
 ## 🗂️ Standard Tables & Data Structures
 
-### Core Hashtables
+### 💾 Core Hashtables
 ```java
 public Hashtable attributes = new Hashtable();    // Environment variables
 public Hashtable paths = new Hashtable();         // Virtual file system
@@ -78,7 +78,7 @@ public Hashtable functions = new Hashtable();     // User-defined functions
 public Hashtable tmp = new Hashtable();           // Temporary storage (/tmp/)
 ```
 
-### Process Table (`trace`)
+### 📊 Process Table (`trace`)
 - **Key**: Process ID (PID)
 - **Value**: Hashtable containing:
   - `"name"`: Process name
@@ -89,9 +89,9 @@ public Hashtable tmp = new Hashtable();           // Temporary storage (/tmp/)
 
 ## 🔄 Process Management System
 
-### Process Lifecycle
+### 📈 Process Lifecycle
 
-#### Starting Processes
+#### 🚀 Starting Processes
 ```java
 public int start(String app, String pid, String collector, int id)
 ```
@@ -99,19 +99,19 @@ public int start(String app, String pid, String collector, int id)
 - Special handling for system processes (`sh`, `x11-wm`)
 - Assigns unique PID or uses reserved IDs for system processes
 
-#### Process Types
+#### 🏷️ Process Types
 - **System Processes**: PID "1" (shell), "2" (X11 window manager), "3" (Audio Codec)
 - **User Processes**: Random 4-digit PIDs (1000-9999)
 - **Background Processes**: Created with `bg` command
 - **Network Processes**: Socket servers, listeners
 
-#### Process Control
+#### ⚠️ Process Control
 ```java
 public int kill(String pid, boolean print, int id) // Kill by pid
 public int stop(String app, int id) // Kill all process with name equals app
 ```
 
-### Process Information
+### ℹ️ Process Information
 - **`getprocess(String pid)`**: Retrieve process data
 - **`getobject(String pid, String item)`**: Access process attributes
 - **`getpid(String name)`**: Find PID by process name (return null if not found)
@@ -119,7 +119,7 @@ public int stop(String app, int id) // Kill all process with name equals app
 
 ## ⌨️ Input/Output System
 
-### Standard Input (`stdin`)
+### 📥 Standard Input (`stdin`)
 ```java
 public TextField stdin = new TextField("Command", "", 256, TextField.ANY);
 ```
@@ -127,7 +127,7 @@ public TextField stdin = new TextField("Command", "", 256, TextField.ANY);
 - **Purpose**: User command input
 - **Integration**: Bound to `EXECUTE` command
 
-### Standard Output (`stdout`)
+### 📤 Standard Output (`stdout`)
 ```java
 public StringItem stdout = new StringItem("", "");
 ```
@@ -135,7 +135,7 @@ public StringItem stdout = new StringItem("", "");
 - **Purpose**: Command output display
 - **Buffer Management**: Controlled by `TTY_MAX_LEN`
 
-### Output Handling
+### 🎯 Output Handling
 ```java
 public void echoCommand(String message, StringItem console)
 ```
@@ -145,10 +145,10 @@ public void echoCommand(String message, StringItem console)
 
 ## 🎛️ MIDletControl Class
 
-### Multi-purpose Controller
+### 🎯 Multi-purpose Controller
 The `MIDletControl` class handles various UI modes and background operations through different constructors.
 
-### Operation Modes
+### 🚀 Operation Modes
 ```java
 public static final int 
     HISTORY = 1,        // Command history browser
@@ -169,19 +169,19 @@ public static final int
     ADDON = 18;         // Add-on process
 ```
 
-### Key Features
+### 🔑 Key Features
 
-#### File System Browser (`EXPLORER`)
+#### 📁 File System Browser (`EXPLORER`)
 - Navigates virtual file system paths
 - File operations: open, delete, run, properties
 - Integration with physical file system via `/mnt/`
 
-#### Process Manager (`PROCESS`)
+#### 📊 Process Manager (`PROCESS`)
 - Lists all running processes with PIDs
 - Process control: kill, view info, load screen
 - Filtering capability
 
-#### Network Tools
+#### 🌐 Network Tools
 - **Netcat Client**: Raw socket communication
 - **Port Scanner**: TCP port discovery
 - **GoBuster**: Web directory brute forcing
@@ -189,27 +189,27 @@ public static final int
 
 ## 🛠️ Command Categories
 
-### System Management
+### ⚙️ System Management
 - `ps`, `top`, `trace` - Process monitoring
 - `start`, `stop`, `kill` - Process control
 - `gc` - Memory management
 
-### File Operations  
+### 📁 File Operations  
 - `ls`, `dir`, `cd` - Navigation
 - `cat`, `nano`, `view` - File viewing/editing
 - `rm`, `cp`, `mkdir` - File manipulation
 
-### Networking
+### 🌐 Networking
 - `ping`, `pong` - Connectivity testing
 - `curl`, `wget` - HTTP requests
 - `nc`, `prscan` - Socket tools
 
-### User Management
+### 👥 User Management
 - `whoami`, `id` - User information
 - `sudo`, `su` - Privilege escalation
 - `passwd` - Password management
 
-### Scripting & Automation
+### 📜 Scripting & Automation
 - `if`, `for`, `case` - Control structures
 - `function` - User-defined functions
 - `import` - Package loading
@@ -217,12 +217,12 @@ public static final int
 
 ## 📦 Package System
 
-### Import Mechanism
+### 📥 Import Mechanism
 ```java
 private int importScript(String script, int id)
 ```
 
-#### Package Structure
+#### 🏗️ Package Structure
 - **Configuration**: Properties-style format
 - **API Versioning**: Compatibility checking
 - **Dependencies**: `include` directive for other packages
@@ -230,6 +230,6 @@ private int importScript(String script, int id)
 - **Command Registration**: Shell command extensions
 - **File Deployment**: Resource file installation
 
-Read the **Wiki** page of [OpenTTY Applications (Native)](https://github.com/mrlima4095/OpenTTY-J2ME/wiki/%F0%9F%9A%80-OpenTTY-Applications-(Native))
+📚 Read the **Wiki** page of [OpenTTY Applications (Native)](https://github.com/mrlima4095/OpenTTY-J2ME/wiki/%F0%9F%9A%80-OpenTTY-Applications-(Native))
 
 This comprehensive system makes OpenTTY a powerful platform for mobile device automation and scripting in constrained J2ME environments.
