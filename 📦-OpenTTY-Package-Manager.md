@@ -109,6 +109,10 @@ PackJ is the official package manager for OpenTTY, providing a streamlined way t
 - **Command**: Installs `/bin/pastebin`
 - **Description**: Code and text sharing utility
 
+### ✏️ **StringEditor**
+- **Command**: Installs `/bin/sed`
+- **Description**: Edit files with commands (Required to use `sed` in OpenTTY)
+
 ### 🛠️ **SmartME SDK**
 - **Command**: Installs `/bin/sdk` and `/bin/forge`
 - **Description**: Development kit for J2ME applications (Lua focused)
