@@ -36,6 +36,7 @@ This is a complete implementation of the Lua language for the J2ME (Java Micro E
 | `require(mod)` | Loads Lua modules |
 | `load(string)` | Loads Lua code |
 | `pairs(t)` | Iterates over tables |
+| `ipairs(t)` | Advanced iterates over tables |
 | `collectgarbage(opt)` | Controls garbage collection |
 | `tostring(v)` | Converts to string |
 | `tonumber(v)` | Converts to number |
