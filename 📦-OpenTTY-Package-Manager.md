@@ -133,7 +133,7 @@ PackJ is the official package manager for OpenTTY, providing a streamlined way t
 
 ### 🔄 Download Mechanism
 - Uses OpenTTY's `query` command over socket connection
-- Downloads packages from `socket://$REPO/get/lib/$RESOURCE`
+- Downloads packages from `socket://$REPO get/lib/$RESOURCE`
 - Stores packages in appropriate directories (`/bin/` and `/lib/`)
 
 ### 🔒 Security Features
