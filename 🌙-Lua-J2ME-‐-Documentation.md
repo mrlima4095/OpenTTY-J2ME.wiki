@@ -131,6 +131,10 @@ This is a complete implementation of the Lua language for the J2ME (Java Micro E
 |----------|-------------|
 | `java.class(name)` | Checks if class exists |
 | `java.getName()` | Application name |
+| `java.delete(table, field)` | Delete a field from table in Java |
+| `java.midlet.sessions` | Table with logged sessions, for command `who` |
+| `java.midlet.cache` | Cached files in MIDlet |
+| `java.midlet.build` | MIDlet Build Code |
 
 ## 📝 Usage Example
 
