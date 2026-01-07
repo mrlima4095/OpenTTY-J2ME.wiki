@@ -1,157 +1,290 @@
 # 🖥️ OpenTTY ‐ Mobile Terminal Emulator for J2ME  
 
-A powerful terminal emulator and shell environment for Java ME (J2ME) devices that brings Unix-like command-line functionality to mobile devices.
+**OpenTTY** is a complete virtual terminal environment developed for Java mobile devices (J2ME/MIDP). It implements a miniature operating system with virtual filesystem, Lua interpreter, process management, graphical interface, and network APIs — all running within a single MIDlet.
 
-## 🚀 Overview
+---
 
-OpenTTY is a feature-rich MIDlet that provides a complete terminal experience on Java ME-enabled devices, featuring:
+## 🚀 **Overview**
 
-- **Unix-like shell** with 150+ commands
-- **File system management** (RMS, device storage, virtual file systems)
-- **Networking capabilities** (HTTP, sockets, port scanning)
-- **Process management** and multitasking
-- **Scripting support** with custom package system
-- **User interface components** (forms, alerts, canvas)
+OpenTTY transforms your J2ME device into a portable development and automation environment, featuring:
 
-## 📁 File System Structure
+- 📂 **Virtual filesystem** with directories `/bin`, `/etc`, `/home`, `/tmp`, `/mnt`
+- 🐧 **Lua 5.x interpreter** with standard libraries (os, io, string, table, math)
+- 🖥️ **Interactive terminal** with command and script support
+- 🎨 **Graphics API** for interface creation (Alert, Form, List, TextBox)
+- 🌐 **Network APIs** (HTTP, TCP sockets)
+- 🔧 **Process management** with PID and permissions
+- 🔊 **Audio playback** via MMAPI
+
+---
+
+## 📁 **Filesystem Structure**
 
 ```
 /
-├── /home/     # User files (RMS storage)
-├── /bin/      # Executable scripts and commands  
-├── /lib/      # Shared libraries and packages
-├── /tmp/      # Temporary files (in-memory)
-├── /mnt/      # Device file system mounts
-├── /dev/      # Virtual devices (stdin, stdout, null)
-└── /res/      # Resource files
+├── bin/      # System applications and commands
+├── etc/      # Configuration files
+├── home/     # User data (RecordStore)
+├── lib/      # Lua libraries and modules
+├── tmp/      # Temporary files
+├── mnt/      # Device's real filesystem
+├── dev/      # Virtual devices
+│   ├── stdin
+│   ├── stdout
+│   ├── null
+│   └── random
+└── proc/     # System information
 ```
 
-## 🛠️ Core Features
+---
 
-### 🐚 Shell & Commands
-- **150+ built-in commands** including `ls`, `cd`, `cat`, `grep`, `find`, `ps`, `kill`
-- **Command aliasing** and **environment variables**
-- **Script execution** with support for shell scripts and Lua
-- **Command history** and **tab completion**
-- **Process backgrounding** with `&` operator
+## 🎮 **Getting Started**
 
-### 📡 Networking
-- **HTTP client** (`curl`, `wget`, `ping`)
-- **Socket operations** (`nc`, `bind`, `prscan`)
-- **Port scanning** and **service discovery**
-- **Wireless messaging** (SMS) support
-- **DNS resolution** and **network diagnostics**
+### 1. **First Startup**
+On first launch, you'll be prompted to create:
+- 👤 **Username** (cannot be `root`)
+- 🔒 **Password** (stored as hash)
 
-### 💾 File Management
-- **RMS storage** integration for persistent files
-- **Device file system** access via FileConnection API
-- **Virtual file system** with mountable directories
-- **File operations** (create, read, write, delete, copy)
-- **Text editing** with built-in nano-like editor
+### 2. **Terminal Interface**
+After login, you have access to:
+- **Command line** for executing programs
+- **Built-in editor** for creating/editing files
+- **File navigation** with Unix-style commands
 
-### 🎮 User Interface
-- **Multiple display modes** (terminal, forms, canvas)
-- **Customizable fonts** and **themes**
-- **Alert system** and **notification management**
-- **Interactive forms** and **list dialogs**
-- **Canvas graphics** support
+### 3. **Running Programs**
+Programs can be:
+- **Lua scripts** – Interpreted by Lua runtime
+- **ELF binaries** – Compiled executables
+- **Shell script** – Implemented in Java
 
-### ⚙️ System Management
-- **Process monitoring** and **system resources**
-- **Memory management** and **garbage collection**
-- **Permission management** for device APIs
-- **User management** with root/normal user modes
-- **Package management** and **script imports**
+---
 
-## 🎯 Key Commands
+## 📚 **Lua Language in OpenTTY**
 
-### 🔧 System Commands
+### **Available Libraries**
+
+| Library | Main Functions |
+|---------|----------------|
+| `os` | `execute`, `getenv`, `setenv`, `clock`, `exit`, `date` |
+| `io` | `read`, `write`, `open`, `close`, `popen`, `dirs` |
+| `string` | `sub`, `find`, `match`, `upper`, `lower`, `byte`, `char` |
+| `table` | `insert`, `remove`, `sort`, `concat`, `pack`, `unpack` |
+| `math` | `random` |
+| `socket` | `connect`, `server`, `accept`, `http.get`, `http.post` |
+| `graphics` | `display`, `new`, `append`, `handler`, `vibrate` |
+| `audio` | `load`, `play`, `pause`, `volume`, `duration` |
+
+### **Lua Script Example**
+```lua
+-- Hello World in OpenTTY
+print("Welcome to OpenTTY!")
+
+-- List files in current directory
+local files = io.dirs(".")
+for i = 1, #files do
+    print(i .. ": " .. files[i])
+end
+
+-- Create a graphical interface
+local previous = graphics.getCurrent()
+local screen = graphics.new("form", "My App")
+local back = graphics.new("command", { label = "Back", type = "back priority = 1 })
+graphics.append(screen, {type="text", label="Name:", value=""})
+graphics.addCommand(screen)
+graphics.handler(screen, { [back] = function() graphics.display(previous) end })
+graphics.display(screen)
+```
+
+---
+
+## 🔧 **System API**
+
+### **Kernel Commands**
+```lua
+-- Access kernel functions
+local kernel = java.midlet.uptime()
+print("Uptime: " .. kernel .. " ms")
+
+-- Process management
+os.execute("ps")  -- List processes
+os.exit(0)        -- Terminate current process
+```
+
+### **Filesystem Operations**
+```lua
+-- Read file
+local machine_name = io.read("/etc/hostname")
+
+-- Write file
+io.write("Hello", "/tmp/test.txt")
+
+-- List directory
+local listing = io.dirs("/bin")
+```
+
+---
+
+## 🎨 **Creating Graphical Interfaces**
+
+### **Available Components**
+- `alert` – Dialog box
+- `form` – Form with fields
+- `list` – Selectable list
+- `textbox` – Text editor
+- `command` – Action buttons
+
+### **Interface Example**
+```lua
+local form = graphics.new("form", "Registration")
+graphics.append(form, {
+    type = "field",
+    label = "Name:",
+    length = 50
+})
+graphics.append(form, {
+    type = "choice",
+    label = "Options:",
+    options = {"Option 1", "Option 2", "Option 3"}
+})
+
+-- Add button
+local cmd = graphics.new("command", {label="Save", type="ok"})
+graphics.addCommand(form, cmd)
+
+-- Define actions
+graphics.handler(form, {
+    [cmd] = function(args)
+        print("Data saved!")
+    end
+})
+
+graphics.display(form)
+```
+
+---
+
+## 🌐 **Network Communication**
+
+### **HTTP Client**
+```lua
+-- GET request
+local response, code = socket.http.get("http://api.example.com/data")
+print("Code: " .. code)
+print("Response: " .. response)
+
+-- POST request
+local result = socket.http.post(
+    "http://api.example.com/post",
+    "data=value",
+    {["Content-Type"] = "application/x-www-form-urlencoded"}
+)
+```
+
+### **TCP Sockets**
+```lua
+-- TCP client
+local conn, input, output = socket.connect("example.com:80")
+io.write("GET / HTTP/1.0\r\n\r\n", output)
+local response = io.read(input)
+io.close(conn)
+
+-- TCP server
+local server = socket.server(8080)
+print("Server listening on port 8080...")
+```
+
+---
+
+## 🔐 **Security and Permissions**
+
+### **Access Levels**
+- **Root (UID 0)** – Full system access
+- **User (UID 1000)** – Restricted to own files
+- **Guest** – Read-only access to public areas
+
+### **Privileged Commands**
 ```bash
-whoami          # Show current user
-sudo [command]  # Execute as root
-ps              # List processes
-kill [pid]      # Terminate process
-top             # System monitor
-gc              # Run garbage collector
+# Become root (asks for password)
+su root
+# Or use sudo if password is known
+sudo <password>
 ```
 
-### 📊 File Operations
-```bash
-ls [path]       # List directory contents
-cd [dir]        # Change directory
-cat [file]      # Display file content
-nano [file]     # Text editor
-cp [src] [dst]  # Copy files
-rm [file]       # Delete files
+---
+
+## 📦 **Installing Programs**
+
+### **Installation Methods**
+1. **Via File** – Copy `.lua` files to `/bin/`
+2. **Via RMS** – Use internal storage system
+3. **Via Network** – Download from HTTP server
+
+---
+
+## 🐛 **Debugging and Troubleshooting**
+
+### **Debug Mode**
+```lua
+-- Enable detailed logs
+os.request(1, "debug", true)
 ```
 
-### 🌐 Network Tools
-```bash
-ping [host]     # HTTP ping
-curl [url]      # HTTP client
-nc [host:port]  # Netcat-like socket client
-prscan [host]   # Port scanner
-ifconfig        # Network interface info
+### **Common Error Codes**
+| Code | Meaning |
+|------|---------|
+| 0 | Success |
+| 1 | General error |
+| 2 | Invalid argument |
+| 5 | Operation not permitted |
+| 13 | Permission denied |
+| 101 | Network error |
+| 127 | File not found |
+
+---
+
+## 🔄 **System Integration**
+
+### **Accessing Device Resources**
+```lua
+-- Vibrate
+graphics.vibrate(500)
+
+-- Get system properties
+local vm = java.getName()
+print("Java VM: " .. vm)
+
+-- Open external URLs
+os.open("http://opentty.xyz")
 ```
 
-### 📝 Scripting & Automation
-```bash
-. [script]      # Execute script
-function name { # Define function
-  commands
-}
-alias cmd='command'  # Create alias
-eval [expression]    # Evaluate expression
-```
+---
 
-## 🔌 Advanced Features
+## 📊 **Limitations and Compatibility**
 
-### 🎵 Media Support
-- **Audio playback** with volume control
-- **Image display** and manipulation
-- **Media format detection**
+### **Supported Devices**
+- ✅ Java phones (J2ME MIDP 2.0)
+- ✅ Emulators (Wireless Toolkit, MicroEmulator)
+- ⚠️ Tablets and PDAs (depends on Java implementation)
+- ❌ Android/iOS (native)
 
-### 🔐 Security
-- **User authentication** system
-- **Permission-based access control**
-- **Secure command execution**
+### **Known Limitations**
+- Limited memory (1-4MB heap typical)
+- No access to specific hardware (camera, GPS)
+- Network subject to carrier restrictions
+- Performance varies by device
 
-### 📦 Package System
-- **Custom package imports** with dependency management
-- **API version checking**
-- **Resource bundling** and distribution
+---
 
-## 🏗️ Architecture
+## 🤝 **Contributing**
 
-OpenTTY uses a modular architecture with:
+### **Areas for Contribution**
+1. **New commands** for `/bin/`
+2. **Lua libraries** for `/lib/`
+3. **Documentation** and examples
+4. **Testing** on different devices
 
-- **MIDlet core** for application lifecycle
-- **Command processor** with plugin system
-- **Virtual file system** abstraction layer
-- **Network stack** with protocol handlers
-- **UI framework** for device-agnostic interfaces
-
-## 📱 Compatibility
-
-- **Java ME** (MIDP 2.0, CLDC 1.1)
-- **FileConnection API** for device storage
-- **Wireless Messaging API** for SMS
-- **Mobile Media API** for audio playback
-- **Bluetooth API** (optional)
-
-## 🚦 Getting Started
-
-1. **Install** the MIDlet on your Java ME device
-2. **Launch** OpenTTY from applications menu
-3. **Create user account** on first launch
-4. **Start exploring** with basic commands like `ls` and `help`
-
-## 💡 Use Cases
-
-- **Mobile system administration**
-- **Network troubleshooting**
-- **Script automation** on feature phones
-- **Educational tool** for learning command-line
-- **Development environment** for Java ME
-
-OpenTTY brings the power of Unix terminals to mobile devices, making it possible to perform complex system operations and network tasks from the palm of your hand!
+### **Development Guidelines**
+- Maintain CLDC 1.1 compatibility
+- Optimize memory usage
+- Provide proper error handling
+- Document public APIs
